@@ -208,7 +208,7 @@ color:#00bfff;
 /* IMAGE */
 
 .preview-image{
-margin-bottom:50px;
+margin-bottom:40px;
 }
 
 .preview-image img{
@@ -264,8 +264,6 @@ line-height:1.7;
 color:#94a3b8;
 }
 
-/* GANTI CSS BAGIAN PRICING + POPUP MENJADI INI */
-
 /* PRICING */
 
 .pricing{
@@ -284,6 +282,7 @@ position:relative;
 
 .popular{
 border:1px solid #00bfff;
+box-shadow:0 0 20px #00bfff30;
 }
 
 .popular-tag{
@@ -334,6 +333,14 @@ color:white;
 font-size:10px;
 font-weight:700;
 cursor:pointer;
+}
+
+/* DISABLED BUTTON */
+
+.disabled-btn{
+background:#1f2937 !important;
+color:#6b7280 !important;
+cursor:not-allowed;
 }
 
 /* PAYMENT POPUP */
@@ -507,10 +514,6 @@ Monitoring realtime dengan keamanan tinggi dan performa ultra cepat.
 Get Started
 </button>
 
-<button class="btn btn-secondary" id="demoBtn">
-Live Demo
-</button>
-
 </div>
 
 </section>
@@ -598,6 +601,8 @@ Paket
 
 <section class="pricing">
 
+<!-- BASIC DISABLE -->
+
 <div class="price-card">
 
 <h3>Basic</h3>
@@ -613,17 +618,15 @@ Rp 35K
 <li>✔ Mobile Friendly</li>
 </ul>
 
-<button class="buy-btn">
-Pilih Paket
+<button class="buy-btn disabled-btn">
+Ditutup Sementara
 </button>
 
 </div>
 
-<div class="price-card popular">
+<!-- PREMIUM DISABLE -->
 
-<div class="popular-tag">
-POPULAR
-</div>
+<div class="price-card">
 
 <h3>Premium</h3>
 
@@ -639,18 +642,20 @@ Rp 70K
 <li>✔ Priority Server</li>
 </ul>
 
-<button class="buy-btn">
-Pilih Paket
+<button class="buy-btn disabled-btn">
+Ditutup Sementara
 </button>
 
 </div>
+
+<!-- ENTERPRISE -->
 
 <div class="price-card">
 
 <h3>Enterprise</h3>
 
 <div class="price">
-Rp 150K
+Rp 300K
 <span>/Tahun</span>
 </div>
 
@@ -666,12 +671,18 @@ Pilih Paket
 
 </div>
 
-<div class="price-card">
+<!-- RESELLER POPULAR -->
+
+<div class="price-card popular">
+
+<div class="popular-tag">
+POPULAR
+</div>
 
 <h3>Reseller</h3>
 
 <div class="price">
-Rp 250K
+Rp 600K
 <span>/Permanent</span>
 </div>
 
@@ -679,6 +690,7 @@ Rp 250K
 <li>✔ Lifetime Access</li>
 <li>✔ Unlimited Client</li>
 <li>✔ Premium Support</li>
+<li>✔ Priority Access</li>
 </ul>
 
 <button class="buy-btn">
@@ -700,11 +712,11 @@ Pilih Paket
 </button>
 
 <h2 id="packageName">
-Premium Package
+Reseller Package
 </h2>
 
 <p class="payment-price" id="packagePrice">
-Rp 70.000
+Rp 600.000
 </p>
 
 <img
@@ -734,43 +746,6 @@ class="qris-image"
 <button class="copy-btn" id="copyBtn">
 Salin Nominal
 </button>
-
-</div>
-
-</div>
-
-<!-- DEMO -->
-
-<div class="demo-popup" id="demoPopup">
-
-<div class="demo-box">
-
-<button class="close-popup" id="closeDemo">
-✕
-</button>
-
-<h2>
-Live Demo
-</h2>
-
-<video
-class="demo-video"
-id="demoVideo"
-controls
-controlsList="nodownload"
-disablePictureInPicture
-autoplay
-muted
-loop
-oncontextmenu="return false"
->
-
-<source
-src="https://www.image2url.com/r2/default/videos/1778842270304-617ebf73-5982-4438-b8ef-89f224d672f4.mp4"
-type="video/mp4"
->
-
-</video>
 
 </div>
 
@@ -814,24 +789,14 @@ clearInterval(interval);
 
 const packages={
 
-"Basic":{
-price:"Rp 35.000",
-amount:"35000"
-},
-
-"Premium":{
-price:"Rp 70.000",
-amount:"70000"
-},
-
 "Enterprise":{
-price:"Rp 150.000",
-amount:"150000"
+price:"Rp 300.000",
+amount:"300000"
 },
 
 "Reseller":{
-price:"Rp 250.000",
-amount:"250000"
+price:"Rp 600.000",
+amount:"600000"
 }
 
 };
@@ -847,13 +812,18 @@ let timer;
 document.querySelectorAll('.price-card').forEach(card=>{
 
 const button=card.querySelector('.buy-btn');
+
+if(button.classList.contains('disabled-btn')){
+return;
+}
+
 const title=card.querySelector('h3').innerText;
 
 button.addEventListener('click',()=>{
 
 popup.classList.add('show');
 
-packageName.innerText=title;
+packageName.innerText=title + " Package";
 packagePrice.innerText=packages[title].price;
 
 copyBtn.setAttribute(
