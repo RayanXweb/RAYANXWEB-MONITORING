@@ -164,12 +164,6 @@ background:linear-gradient(135deg,#00bfff,#7b00ff);
 color:white;
 }
 
-.btn-secondary{
-background:#111827;
-border:1px solid #1f2937;
-color:white;
-}
-
 /* STATUS */
 
 .status-container{
@@ -325,7 +319,7 @@ color:#d1d5db;
 .buy-btn{
 width:100%;
 margin-top:10px;
-padding:9px;
+padding:10px;
 border:none;
 border-radius:12px;
 background:linear-gradient(135deg,#00bfff,#7b00ff);
@@ -335,8 +329,6 @@ font-weight:700;
 cursor:pointer;
 }
 
-/* DISABLED BUTTON */
-
 .disabled-btn{
 background:#1f2937 !important;
 color:#6b7280 !important;
@@ -345,8 +337,7 @@ cursor:not-allowed;
 
 /* PAYMENT POPUP */
 
-.payment-popup,
-.demo-popup{
+.payment-popup{
 position:fixed;
 inset:0;
 background:rgba(0,0,0,.82);
@@ -361,14 +352,12 @@ transition:.3s;
 z-index:999;
 }
 
-.payment-popup.show,
-.demo-popup.show{
+.payment-popup.show{
 opacity:1;
 visibility:visible;
 }
 
-.payment-box,
-.demo-box{
+.payment-box{
 width:100%;
 max-width:290px;
 background:#111827;
@@ -392,8 +381,7 @@ font-size:12px;
 cursor:pointer;
 }
 
-.payment-box h2,
-.demo-box h2{
+.payment-box h2{
 font-size:14px;
 }
 
@@ -432,24 +420,26 @@ font-size:9px;
 color:#94a3b8;
 }
 
-.copy-btn{
+.copy-btn,
+.verify-btn{
 width:100%;
 margin-top:10px;
 padding:10px;
 border:none;
 border-radius:12px;
-background:linear-gradient(135deg,#00bfff,#7b00ff);
-color:white;
 font-size:10px;
 font-weight:700;
 cursor:pointer;
 }
 
-.demo-video{
-width:100%;
-border-radius:12px;
-margin-top:12px;
-background:black;
+.copy-btn{
+background:linear-gradient(135deg,#00bfff,#7b00ff);
+color:white;
+}
+
+.verify-btn{
+background:#16a34a;
+color:white;
 }
 
 /* FOOTER */
@@ -601,7 +591,7 @@ Paket
 
 <section class="pricing">
 
-<!-- BASIC DISABLE -->
+<!-- BASIC -->
 
 <div class="price-card">
 
@@ -624,7 +614,7 @@ Ditutup Sementara
 
 </div>
 
-<!-- PREMIUM DISABLE -->
+<!-- PREMIUM -->
 
 <div class="price-card">
 
@@ -671,7 +661,7 @@ Pilih Paket
 
 </div>
 
-<!-- RESELLER POPULAR -->
+<!-- RESELLER -->
 
 <div class="price-card popular">
 
@@ -701,7 +691,7 @@ Pilih Paket
 
 </section>
 
-<!-- PAYMENT -->
+<!-- PAYMENT POPUP -->
 
 <div class="payment-popup" id="paymentPopup">
 
@@ -745,6 +735,10 @@ class="qris-image"
 
 <button class="copy-btn" id="copyBtn">
 Salin Nominal
+</button>
+
+<button class="verify-btn" id="verifyBtn">
+Verifikasi Pembayaran
 </button>
 
 </div>
@@ -806,6 +800,7 @@ const packageName=document.getElementById('packageName');
 const packagePrice=document.getElementById('packagePrice');
 const closePayment=document.getElementById('closePayment');
 const copyBtn=document.getElementById('copyBtn');
+const verifyBtn=document.getElementById('verifyBtn');
 
 let timer;
 
@@ -861,6 +856,12 @@ copyBtn.innerText="Salin Nominal";
 
 });
 
+verifyBtn.addEventListener('click',()=>{
+
+window.location.href="https://t.me/Rayanxweb37";
+
+});
+
 function startCountdown(duration){
 
 clearInterval(timer);
@@ -892,29 +893,6 @@ document.getElementById('countdown').innerText=
 },1000);
 
 }
-
-const demoBtn=document.getElementById('demoBtn');
-const demoPopup=document.getElementById('demoPopup');
-const closeDemo=document.getElementById('closeDemo');
-
-demoBtn.addEventListener('click',()=>{
-
-demoPopup.classList.add('show');
-
-});
-
-closeDemo.addEventListener('click',()=>{
-
-demoPopup.classList.remove('show');
-
-});
-
-document.getElementById('demoVideo')
-.addEventListener('contextmenu',e=>{
-
-e.preventDefault();
-
-});
 
 </script>
 
