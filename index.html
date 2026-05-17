@@ -1,9 +1,8 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
 <title>Rayanxweb Monitoring</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -18,14 +17,14 @@ font-family:'Poppins',sans-serif;
 -webkit-tap-highlight-color:transparent;
 }
 
+html{
+scroll-behavior:smooth;
+}
+
 body{
 background:#070b14;
 color:white;
 overflow-x:hidden;
-}
-
-html{
-scroll-behavior:smooth;
 }
 
 .bg{
@@ -65,8 +64,6 @@ max-width:480px;
 margin:auto;
 padding:12px;
 }
-
-/* HEADER */
 
 header{
 display:flex;
@@ -113,8 +110,6 @@ color:white;
 font-size:16px;
 }
 
-/* HERO */
-
 .hero{
 padding:18px 0 24px;
 text-align:center;
@@ -146,8 +141,9 @@ color:#94a3b8;
 .hero-buttons{
 margin-top:18px;
 display:flex;
-gap:8px;
+gap:10px;
 justify-content:center;
+flex-wrap:wrap;
 }
 
 .btn{
@@ -157,6 +153,7 @@ border-radius:13px;
 font-size:12px;
 font-weight:600;
 cursor:pointer;
+text-decoration:none;
 }
 
 .btn-primary{
@@ -164,7 +161,11 @@ background:linear-gradient(135deg,#00bfff,#7b00ff);
 color:white;
 }
 
-/* STATUS */
+.btn-secondary{
+background:#111827;
+border:1px solid #1f2937;
+color:white;
+}
 
 .status-container{
 display:grid;
@@ -199,10 +200,8 @@ color:#00ff95;
 color:#00bfff;
 }
 
-/* IMAGE */
-
 .preview-image{
-margin-bottom:40px;
+margin-bottom:30px;
 }
 
 .preview-image img{
@@ -213,26 +212,147 @@ border-radius:14px;
 border:1px solid #1f2937;
 }
 
-/* SECTION */
-
-.section-title{
-font-size:18px;
-margin-bottom:14px;
+.demo-video{
+margin-bottom:35px;
 }
 
-/* FEATURES */
-
-.features{
-display:grid;
-gap:12px;
-margin-bottom:24px;
+.demo-box{
+background:#111827;
+border:1px solid #1f2937;
+border-radius:20px;
+padding:12px;
 }
 
-.feature{
+.demo-title{
+font-size:16px;
+margin-bottom:12px;
+}
+
+.demo-box video{
+width:100%;
+border-radius:16px;
+outline:none;
+pointer-events:none;
+}
+
+/* FEATURE POPUP */
+
+.feature-trigger{
 background:#111827;
 border:1px solid #1f2937;
 border-radius:22px;
 padding:18px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+cursor:pointer;
+margin-bottom:24px;
+transition:.3s;
+}
+
+.feature-trigger:hover{
+transform:translateY(-2px);
+box-shadow:0 0 25px #00bfff22;
+}
+
+.feature-left{
+display:flex;
+align-items:center;
+gap:14px;
+}
+
+.feature-main-icon{
+width:54px;
+height:54px;
+border-radius:18px;
+background:linear-gradient(135deg,#00bfff,#7b00ff);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:24px;
+}
+
+.feature-trigger h3{
+font-size:15px;
+margin-bottom:4px;
+}
+
+.feature-trigger p{
+font-size:11px;
+color:#94a3b8;
+}
+
+.popup-overlay,
+.payment-popup{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.82);
+backdrop-filter:blur(10px);
+display:flex;
+align-items:center;
+justify-content:center;
+padding:14px;
+opacity:0;
+visibility:hidden;
+transition:.3s;
+z-index:999;
+}
+
+.popup-overlay.show,
+.payment-popup.show{
+opacity:1;
+visibility:visible;
+}
+
+.popup-box,
+.payment-box{
+width:100%;
+max-width:380px;
+background:#111827;
+border:1px solid #1f2937;
+border-radius:24px;
+padding:18px;
+max-height:90vh;
+overflow-y:auto;
+position:relative;
+}
+
+.close-popup{
+position:absolute;
+top:12px;
+right:12px;
+width:34px;
+height:34px;
+border:none;
+border-radius:12px;
+background:#1f2937;
+color:white;
+font-size:14px;
+cursor:pointer;
+}
+
+.popup-title{
+font-size:22px;
+margin-bottom:8px;
+}
+
+.popup-subtitle{
+font-size:12px;
+color:#94a3b8;
+line-height:1.7;
+margin-bottom:20px;
+}
+
+.features{
+display:grid;
+gap:12px;
+}
+
+.feature{
+background:#0f172a;
+border:1px solid #1f2937;
+border-radius:20px;
+padding:16px;
 }
 
 .feature-icon{
@@ -248,7 +368,7 @@ margin-bottom:12px;
 }
 
 .feature h4{
-font-size:15px;
+font-size:14px;
 margin-bottom:6px;
 }
 
@@ -256,6 +376,91 @@ margin-bottom:6px;
 font-size:11px;
 line-height:1.7;
 color:#94a3b8;
+}
+
+.section-title{
+font-size:18px;
+margin-bottom:14px;
+}
+
+/* TESTIMONI */
+
+.testimoni-wrapper{
+margin-bottom:28px;
+}
+
+.testimoni-slider{
+position:relative;
+width:100%;
+max-width:340px;
+height:620px;
+margin:auto;
+overflow:hidden;
+border-radius:22px;
+background:#111827;
+border:1px solid #1f2937;
+}
+
+.slides{
+display:flex;
+width:100%;
+height:100%;
+transition:transform .7s ease-in-out;
+}
+
+.slide{
+min-width:100%;
+height:100%;
+position:relative;
+flex-shrink:0;
+}
+
+.slide img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+}
+
+.slider-overlay{
+position:absolute;
+left:0;
+right:0;
+bottom:0;
+padding:16px;
+background:linear-gradient(to top,rgba(0,0,0,.85),transparent);
+}
+
+.slider-overlay h3{
+font-size:14px;
+margin-bottom:4px;
+}
+
+.slider-overlay p{
+font-size:11px;
+color:#d1d5db;
+}
+
+.slider-dots{
+display:flex;
+justify-content:center;
+gap:8px;
+margin-top:14px;
+}
+
+.dot{
+width:8px;
+height:8px;
+border-radius:50%;
+background:#374151;
+transition:.3s;
+cursor:pointer;
+}
+
+.dot.active{
+width:22px;
+border-radius:20px;
+background:#00bfff;
 }
 
 /* PRICING */
@@ -289,10 +494,6 @@ padding:3px 8px;
 border-radius:999px;
 font-size:8px;
 font-weight:700;
-}
-
-.price-card h3{
-font-size:13px;
 }
 
 .price{
@@ -329,62 +530,6 @@ font-weight:700;
 cursor:pointer;
 }
 
-.disabled-btn{
-background:#1f2937 !important;
-color:#6b7280 !important;
-cursor:not-allowed;
-}
-
-/* PAYMENT POPUP */
-
-.payment-popup{
-position:fixed;
-inset:0;
-background:rgba(0,0,0,.82);
-backdrop-filter:blur(10px);
-display:flex;
-align-items:center;
-justify-content:center;
-padding:12px;
-opacity:0;
-visibility:hidden;
-transition:.3s;
-z-index:999;
-}
-
-.payment-popup.show{
-opacity:1;
-visibility:visible;
-}
-
-.payment-box{
-width:100%;
-max-width:290px;
-background:#111827;
-border:1px solid #1f2937;
-border-radius:20px;
-padding:14px;
-position:relative;
-}
-
-.close-popup{
-position:absolute;
-top:10px;
-right:10px;
-width:30px;
-height:30px;
-border:none;
-border-radius:9px;
-background:#1f2937;
-color:white;
-font-size:12px;
-cursor:pointer;
-}
-
-.payment-box h2{
-font-size:14px;
-}
-
 .payment-price{
 font-size:20px;
 font-weight:700;
@@ -394,30 +539,22 @@ background:linear-gradient(135deg,#00bfff,#7b00ff);
 -webkit-text-fill-color:transparent;
 }
 
-.qris-image{
-width:100%;
-border-radius:14px;
-background:white;
-padding:6px;
-}
-
-.payment-info{
-display:grid;
-gap:6px;
-margin-top:12px;
-}
-
-.info-item{
+.ewallet-box{
 background:#0f172a;
-padding:9px;
-border-radius:10px;
+border:1px solid #1f2937;
+border-radius:16px;
+padding:14px;
+margin-top:10px;
+}
+
+.ewallet-item{
+background:#111827;
+border-radius:12px;
+padding:12px;
+margin-bottom:10px;
 display:flex;
 justify-content:space-between;
-font-size:9px;
-}
-
-.info-item span{
-color:#94a3b8;
+align-items:center;
 }
 
 .copy-btn,
@@ -442,8 +579,6 @@ background:#16a34a;
 color:white;
 }
 
-/* FOOTER */
-
 footer{
 padding:20px 8px;
 text-align:center;
@@ -457,7 +592,6 @@ color:#6b7280;
 <body oncontextmenu="return false">
 
 <div class="bg"></div>
-
 <div class="blur blur1"></div>
 <div class="blur blur2"></div>
 
@@ -466,44 +600,31 @@ color:#6b7280;
 <header>
 
 <div class="logo">
-
-<div class="logo-box">
-R
-</div>
-
+<div class="logo-box">R</div>
 <div>
 <h1>RAYANXWEB</h1>
 <small>Premium Monitoring</small>
 </div>
-
 </div>
 
-<button class="menu-btn">
-☰
-</button>
+<button class="menu-btn">☰</button>
 
 </header>
 
 <section class="hero">
 
-<div class="badge">
-⚡ Secure Dashboard
-</div>
+<div class="badge">⚡ Secure Dashboard</div>
 
-<h2>
-Modern Control Monitoring
-</h2>
+<h2>Modern Control Monitoring</h2>
 
 <p>
 Monitoring realtime dengan keamanan tinggi dan performa ultra cepat.
 </p>
 
 <div class="hero-buttons">
-
-<button class="btn btn-primary">
-Get Started
-</button>
-
+<a href="#pricing" class="btn btn-primary">Get Started</a>
+<a href="#demo" class="btn btn-secondary">Live Demo</a>
+<a href="#testimoni" class="btn btn-secondary">Testimoni</a>
 </div>
 
 </section>
@@ -533,120 +654,176 @@ Get Started
 </section>
 
 <section class="preview-image">
+<img src="https://www.image2url.com/r2/default/images/1778842768987-a52cc9f8-e666-4c88-b53f-91939c4a56a1.png" alt="Monitoring Dashboard">
+</section>
 
-<img
-src="https://www.image2url.com/r2/default/images/1778842768987-a52cc9f8-e666-4c88-b53f-91939c4a56a1.png"
-alt="Monitoring Dashboard"
->
+<section class="demo-video" id="demo">
+
+<div class="demo-box">
+
+<h2 class="demo-title">🎬 Live Demo Monitoring</h2>
+
+<video autoplay muted loop playsinline controls controlsList="nodownload nofullscreen noremoteplayback" disablePictureInPicture>
+<source src="https://www.image2url.com/r2/default/videos/1778842270304-617ebf73-5982-4438-b8ef-89f224d672f4.mp4" type="video/mp4">
+Browser tidak mendukung video.
+</video>
+
+</div>
 
 </section>
 
-<h2 class="section-title">
-Fitur
-</h2>
+<!-- FEATURE -->
+
+<div class="feature-trigger" id="featureCard">
+
+<div class="feature-left">
+
+<div class="feature-main-icon">🚀</div>
+
+<div>
+<h3>Premium Features</h3>
+<p>Klik untuk melihat seluruh fitur monitoring premium.</p>
+</div>
+
+</div>
+
+<div>➜</div>
+
+</div>
+
+<div class="popup-overlay" id="featurePopup">
+
+<div class="popup-box">
+
+<button class="close-popup" id="closeFeaturePopup">✕</button>
+
+<h2 class="popup-title">Premium Features</h2>
+
+<p class="popup-subtitle">
+Daftar fitur dashboard monitoring modern dengan tampilan premium dan realtime.
+</p>
 
 <section class="features">
 
 <div class="feature">
-
-<div class="feature-icon">⚡</div>
-
-<h4>Realtime Monitoring</h4>
-
-<p>
-Pantau sistem realtime dengan koneksi cepat dan stabil.
-</p>
-
+<div class="feature-icon">📊</div>
+<h4>Dashboard Realtime</h4>
+<p>Pantau perangkat online dan aktivitas realtime dalam satu dashboard modern.</p>
 </div>
 
 <div class="feature">
-
-<div class="feature-icon">🔒</div>
-
-<h4>Advanced Security</h4>
-
-<p>
-Keamanan modern dengan proteksi dan validasi tinggi.
-</p>
-
+<div class="feature-icon">📍</div>
+<h4>Live Tracking GPS</h4>
+<p>Monitoring lokasi perangkat realtime dengan akurasi tinggi.</p>
 </div>
 
 <div class="feature">
+<div class="feature-icon">📸</div>
+<h4>Screenshot & Kamera</h4>
+<p>Ambil screenshot perangkat dan akses kamera langsung realtime.</p>
+</div>
 
+<div class="feature">
+<div class="feature-icon">🎤</div>
+<h4>Rekam Mikrofon</h4>
+<p>Monitoring audio perangkat realtime dengan kualitas stabil.</p>
+</div>
+
+<div class="feature">
+<div class="feature-icon">🌐</div>
+<h4>Buka URL Otomatis</h4>
+<p>Membuka website atau link tertentu langsung dari dashboard.</p>
+</div>
+
+<div class="feature">
 <div class="feature-icon">☁️</div>
-
 <h4>Cloud Sync</h4>
-
-<p>
-Sinkronisasi cloud ultra cepat dan otomatis.
-</p>
-
+<p>Sinkronisasi cloud ultra cepat dan aman.</p>
 </div>
 
 </section>
 
-<h2 class="section-title">
-Paket
+</div>
+
+</div>
+
+<!-- TESTIMONI -->
+
+<h2 class="section-title" id="testimoni">
+Testimoni Pengguna
 </h2>
 
-<section class="pricing">
+<div class="testimoni-wrapper">
 
-<!-- BASIC -->
+<div class="testimoni-slider">
 
-<div class="price-card">
+<div class="slides" id="slides">
 
-<h3>Basic</h3>
+<div class="slide">
+<img src="https://www.image2url.com/r2/default/images/1779027087714-481a50f0-ee85-4ab1-8058-3b0c6a764843.jpg">
 
-<div class="price">
-Rp 35K
-<span>/7 Hari</span>
+<div class="slider-overlay">
+<h3>Andi Pratama</h3>
+<p>Dashboard sangat cepat dan tampilannya premium.</p>
 </div>
-
-<ul class="price-features">
-<li>✔ Realtime Monitoring</li>
-<li>✔ Secure Access</li>
-<li>✔ Mobile Friendly</li>
-</ul>
-
-<button class="buy-btn disabled-btn">
-Ditutup Sementara
-</button>
 
 </div>
 
-<!-- PREMIUM -->
+<div class="slide">
+<img src="https://www.image2url.com/r2/default/images/1779026436068-5d776038-5a20-4bfd-8643-4f038c389a3e.jpg">
 
-<div class="price-card">
-
-<h3>Premium</h3>
-
-<div class="price">
-Rp 70K
-<span>/30 Hari</span>
+<div class="slider-overlay">
+<h3>Rizky Saputra</h3>
+<p>Realtime monitoring berjalan sangat stabil tanpa delay.</p>
 </div>
-
-<ul class="price-features">
-<li>✔ Semua Fitur Basic</li>
-<li>✔ Cloud Sync</li>
-<li>✔ Full Access</li>
-<li>✔ Priority Server</li>
-</ul>
-
-<button class="buy-btn disabled-btn">
-Ditutup Sementara
-</button>
 
 </div>
 
-<!-- ENTERPRISE -->
+<div class="slide">
+<img src="https://www.image2url.com/r2/default/images/1779026481138-0052471d-5585-468d-b7d3-544f282af3fe.jpg">
+
+<div class="slider-overlay">
+<h3>Dewi Lestari</h3>
+<p>Fitur kontrol perangkat sangat lengkap dan mudah digunakan.</p>
+</div>
+
+</div>
+
+<div class="slide">
+<img src="https://www.image2url.com/r2/default/images/1779026510103-5a2bd61e-2456-4860-b85a-b5e923863bb5.jpg">
+
+<div class="slider-overlay">
+<h3>Fajar Ramadhan</h3>
+<p>Tampilan mobile friendly dan performa sangat ringan.</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="slider-dots">
+<div class="dot active"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+</div>
+
+</div>
+
+<!-- PRICING -->
+
+<h2 class="section-title">Paket</h2>
+
+<section class="pricing" id="pricing">
 
 <div class="price-card">
 
 <h3>Enterprise</h3>
 
 <div class="price">
-Rp 300K
-<span>/Tahun</span>
+Rp 300K <span>/Tahun</span>
 </div>
 
 <ul class="price-features">
@@ -655,86 +832,62 @@ Rp 300K
 <li>✔ Analytics Dashboard</li>
 </ul>
 
-<button class="buy-btn">
-Pilih Paket
-</button>
+<button class="buy-btn">Pilih Paket</button>
 
 </div>
-
-<!-- RESELLER -->
 
 <div class="price-card popular">
 
-<div class="popular-tag">
-POPULAR
-</div>
+<div class="popular-tag">POPULAR</div>
 
 <h3>Reseller</h3>
 
 <div class="price">
-Rp 600K
-<span>/Permanent</span>
+Rp 600K <span>/Permanent</span>
 </div>
 
 <ul class="price-features">
 <li>✔ Lifetime Access</li>
 <li>✔ Unlimited Client</li>
 <li>✔ Premium Support</li>
-<li>✔ Priority Access</li>
 </ul>
 
-<button class="buy-btn">
-Pilih Paket
-</button>
+<button class="buy-btn">Pilih Paket</button>
 
 </div>
 
 </section>
 
-<!-- PAYMENT POPUP -->
+<!-- PAYMENT -->
 
 <div class="payment-popup" id="paymentPopup">
 
 <div class="payment-box">
 
-<button class="close-popup" id="closePayment">
-✕
-</button>
+<button class="close-popup" id="closePayment">✕</button>
 
-<h2 id="packageName">
-Reseller Package
-</h2>
+<h2 id="packageName">Reseller Package</h2>
 
 <p class="payment-price" id="packagePrice">
 Rp 600.000
 </p>
 
-<img
-src="https://www.image2url.com/r2/default/images/1778843067439-b35d71c8-c304-4dad-8661-692bb80a340b.png"
-class="qris-image"
->
+<div class="ewallet-box">
 
-<div class="payment-info">
-
-<div class="info-item">
-<span>Status</span>
-<b>Pending</b>
+<div class="ewallet-item">
+<span>OVO</span>
+<b id="ovoNumber">083869335367</b>
 </div>
 
-<div class="info-item">
-<span>Metode</span>
-<b>QRIS</b>
-</div>
-
-<div class="info-item">
-<span>Expired</span>
-<b id="countdown">05:00</b>
+<div class="ewallet-item">
+<span>Atas Nama</span>
+<b>Anisa Fitria</b>
 </div>
 
 </div>
 
 <button class="copy-btn" id="copyBtn">
-Salin Nominal
+Salin Nomor OVO
 </button>
 
 <button class="verify-btn" id="verifyBtn">
@@ -753,146 +906,203 @@ Verifikasi Pembayaran
 
 <script>
 
+// DISABLE RIGHT CLICK
+
+document.addEventListener('contextmenu',e=>{
+e.preventDefault();
+});
+
+// COUNTER USERS
+
+const users=document.getElementById('users');
+
+let count=0;
+
+const counter=setInterval(()=>{
+
+count++;
+
+users.innerText=count+'+';
+
+if(count>=40){
+clearInterval(counter);
+}
+
+},50);
+
+// PAYMENT POPUP
+
+const packageData={
+Enterprise:{price:'Rp 300.000'},
+Reseller:{price:'Rp 600.000'}
+};
+
+const paymentPopup=document.getElementById('paymentPopup');
+const packageName=document.getElementById('packageName');
+const packagePrice=document.getElementById('packagePrice');
+
+document.querySelectorAll('.buy-btn').forEach(btn=>{
+
+btn.addEventListener('click',()=>{
+
+const card=btn.closest('.price-card');
+const title=card.querySelector('h3').innerText;
+
+paymentPopup.classList.add('show');
+
+packageName.innerText=title+' Package';
+packagePrice.innerText=packageData[title].price;
+
+});
+
+});
+
+document.getElementById('closePayment').onclick=()=>{
+paymentPopup.classList.remove('show');
+};
+
+// COPY OVO
+
+const copyBtn=document.getElementById('copyBtn');
+
+copyBtn.addEventListener('click',()=>{
+
+const number=document.getElementById('ovoNumber').innerText;
+
+navigator.clipboard.writeText(number);
+
+copyBtn.innerText='Berhasil Disalin ✓';
+
+setTimeout(()=>{
+copyBtn.innerText='Salin Nomor OVO';
+},2000);
+
+});
+
+// VERIFY
+
+document.getElementById('verifyBtn').onclick=()=>{
+window.location.href='https://t.me/Rayanxweb37';
+};
+
+// FEATURE POPUP
+
+const featurePopup=document.getElementById('featurePopup');
+
+document.getElementById('featureCard').onclick=()=>{
+featurePopup.classList.add('show');
+};
+
+document.getElementById('closeFeaturePopup').onclick=()=>{
+featurePopup.classList.remove('show');
+};
+
+featurePopup.addEventListener('click',(e)=>{
+if(e.target===featurePopup){
+featurePopup.classList.remove('show');
+}
+});
+
+// =========================
+// SLIDESHOW AUTO SMOOTH
+// =========================
+
+const slidesContainer=document.getElementById('slides');
+const slideItems=document.querySelectorAll('.slide');
+const dots=document.querySelectorAll('.dot');
+
+let currentSlide=0;
+let autoSlide;
+
+// SHOW SLIDE
+
+function showSlide(index){
+
+if(index >= slideItems.length){
+currentSlide=0;
+}
+
+else if(index < 0){
+currentSlide=slideItems.length-1;
+}
+
+else{
+currentSlide=index;
+}
+
+slidesContainer.style.transform=`translateX(-${currentSlide * 100}%)`;
+
+dots.forEach(dot=>{
+dot.classList.remove('active');
+});
+
+dots[currentSlide].classList.add('active');
+
+}
+
+// AUTO PLAY
+
+function startSlide(){
+
+autoSlide=setInterval(()=>{
+
+currentSlide++;
+
+showSlide(currentSlide);
+
+},3000);
+
+}
+
+// STOP PLAY
+
+function stopSlide(){
+clearInterval(autoSlide);
+}
+
+// START
+
+startSlide();
+
+// DOT CLICK
+
+dots.forEach((dot,index)=>{
+
+dot.addEventListener('click',()=>{
+
+stopSlide();
+
+showSlide(index);
+
+startSlide();
+
+});
+
+});
+
+// PAUSE SAAT HOLD TOUCH
+
+const slider=document.querySelector('.testimoni-slider');
+
+slider.addEventListener('mouseenter',stopSlide);
+slider.addEventListener('mouseleave',startSlide);
+
+slider.addEventListener('touchstart',stopSlide);
+slider.addEventListener('touchend',startSlide);
+
+// ANTI INSPECT
+
 document.addEventListener('keydown',function(e){
 
 if(
 e.key==='F12' ||
 (e.ctrlKey && e.shiftKey && e.key==='I') ||
-(e.ctrlKey && e.shiftKey && e.key==='J') ||
 (e.ctrlKey && e.key==='U')
 ){
 e.preventDefault();
 }
 
 });
-
-let users=document.getElementById("users");
-let count=0;
-
-let interval=setInterval(()=>{
-
-count++;
-
-users.innerText=count+"+";
-
-if(count>=40){
-clearInterval(interval);
-}
-
-},50);
-
-const packages={
-
-"Enterprise":{
-price:"Rp 300.000",
-amount:"300000"
-},
-
-"Reseller":{
-price:"Rp 600.000",
-amount:"600000"
-}
-
-};
-
-const popup=document.getElementById('paymentPopup');
-const packageName=document.getElementById('packageName');
-const packagePrice=document.getElementById('packagePrice');
-const closePayment=document.getElementById('closePayment');
-const copyBtn=document.getElementById('copyBtn');
-const verifyBtn=document.getElementById('verifyBtn');
-
-let timer;
-
-document.querySelectorAll('.price-card').forEach(card=>{
-
-const button=card.querySelector('.buy-btn');
-
-if(button.classList.contains('disabled-btn')){
-return;
-}
-
-const title=card.querySelector('h3').innerText;
-
-button.addEventListener('click',()=>{
-
-popup.classList.add('show');
-
-packageName.innerText=title + " Package";
-packagePrice.innerText=packages[title].price;
-
-copyBtn.setAttribute(
-'data-copy',
-packages[title].amount
-);
-
-startCountdown(300);
-
-});
-
-});
-
-closePayment.addEventListener('click',()=>{
-
-popup.classList.remove('show');
-
-clearInterval(timer);
-
-});
-
-copyBtn.addEventListener('click',()=>{
-
-const amount=copyBtn.getAttribute('data-copy');
-
-navigator.clipboard.writeText(amount);
-
-copyBtn.innerText="Berhasil Disalin ✓";
-
-setTimeout(()=>{
-
-copyBtn.innerText="Salin Nominal";
-
-},2000);
-
-});
-
-verifyBtn.addEventListener('click',()=>{
-
-window.location.href="https://t.me/Rayanxweb37";
-
-});
-
-function startCountdown(duration){
-
-clearInterval(timer);
-
-let time=duration;
-
-timer=setInterval(()=>{
-
-let minutes=Math.floor(time/60);
-let seconds=time%60;
-
-minutes=minutes<10?"0"+minutes:minutes;
-seconds=seconds<10?"0"+seconds:seconds;
-
-document.getElementById('countdown').innerText=
-`${minutes}:${seconds}`;
-
-time--;
-
-if(time<0){
-
-clearInterval(timer);
-
-document.getElementById('countdown').innerText=
-"Expired";
-
-}
-
-},1000);
-
-}
 
 </script>
 
